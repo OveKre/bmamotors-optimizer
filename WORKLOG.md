@@ -27,18 +27,18 @@ The first block is a reconstructed evidence log based on `bmamotors` commit hist
 | 2026-04-01 to 2026-04-02 | 7.0 | Workstations board redesign, jobs separation, and work-order schedule defaults | Precursor | `34800e8`, `85ebeb4`, `538bf70` |
 | 2026-04-09 to 2026-04-13 | 7.5 | Availability UX, next-available logic, workstation schedule fixes, and admin booking flow hardening | Precursor | `b3bee43`, `dfbf53c`, `db2efe9`, `2f8abf6` |
 | 2026-04-29 | 4.5 | Booking time column hardening and temporal consistency fixes | Precursor | `5ea447d`, `1b74019` |
-| 2026-05-03 | 8.0 | Spring Boot project setup, API contract, domain records, validation, Checkstyle, Spotless, JaCoCo, and CI workflow | Java implementation | current repository history |
-| 2026-05-03 | 10.0 | CSP/backtracking optimizer, candidate generation, forward checking, scoring, and scarce-lift preservation heuristic | Java implementation | current repository history |
-| 2026-05-03 | 7.0 | Unit tests, controller tests, benchmark smoke tests, runtime verification, and coverage enforcement | Java implementation | `mvn verify`, `target/site/jacoco` |
-| 2026-05-03 | 4.0 | README, architecture, test plan, performance report, technical memo, source-system linkage, and UI landing page | Java implementation | current repository history |
-| 2026-05-03 | 4.0 | GitHub publishing prep, repository setup, and submission packaging materials | Java implementation | current repository history |
+| 2026-05-03 | 8.0 | Spring Boot project setup, API contract, domain records, validation, Checkstyle, Spotless, JaCoCo, and CI workflow | Java implementation | `7f6b4c0`, `https://github.com/OveKre/bmamotors-optimizer` |
+| 2026-05-03 | 10.0 | CSP/backtracking optimizer, candidate generation, forward checking, scoring, and scarce-lift preservation heuristic | Java implementation | `7f6b4c0`, `https://github.com/OveKre/bmamotors-optimizer` |
+| 2026-05-03 | 7.0 | Unit tests, controller tests, benchmark smoke tests, runtime verification, and coverage enforcement | Java implementation | `mvn verify`, `target/site/jacoco`, `https://github.com/OveKre/bmamotors-optimizer/actions/runs/25278568862` |
+| 2026-05-03 | 4.0 | README, architecture, test plan, performance report, technical memo, source-system linkage, and UI landing page | Java implementation | `7f6b4c0`, `https://github.com/OveKre/bmamotors-optimizer` |
+| 2026-05-03 | 4.0 | GitHub publishing prep, repository setup, and submission packaging materials | Java implementation | `7f6b4c0`, `https://github.com/OveKre/bmamotors-optimizer` |
 
 ## Submission note
 
-For final submission, replace `current repository history` with:
+Current Java repository evidence:
 
-- commit hashes from this Java repository
-- GitHub Actions run URL
-- repository URL
+- repository: `https://github.com/OveKre/bmamotors-optimizer`
+- initial implementation commit: `7f6b4c096d5fe343eaf2a1a8a809fc72196f8b9f`
+- CI run: `https://github.com/OveKre/bmamotors-optimizer/actions/runs/25278568862`
 
-That will convert this from a reconstructed working log into a submission-grade evidence log.
+Before final submission, the author should still review the reconstructed precursor-hour estimates and adjust them if a more accurate personal time log exists.
