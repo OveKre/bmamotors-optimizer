@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: bmamotors-optimizer
+
+server:
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

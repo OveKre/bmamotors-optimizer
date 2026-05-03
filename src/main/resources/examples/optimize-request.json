@@ -1,0 +1,71 @@
+{
+  "startDate": "2026-05-04",
+  "endDate": "2026-05-05",
+  "slotMinutes": 30,
+  "bufferMinutes": 15,
+  "workingDayStart": "09:00:00",
+  "workingDayEnd": "18:00:00",
+  "blockedDates": [
+    "2026-05-10"
+  ],
+  "bays": [
+    {
+      "bayId": "bay-1",
+      "name": "Lift Bay 1",
+      "hasLift": true,
+      "capabilities": [
+        "DIAGNOSTICS",
+        "BRAKES"
+      ],
+      "active": true
+    },
+    {
+      "bayId": "bay-2",
+      "name": "General Bay 2",
+      "hasLift": false,
+      "capabilities": [
+        "DIAGNOSTICS"
+      ],
+      "active": true
+    }
+  ],
+  "existingBookings": [
+    {
+      "bookingId": "booking-001",
+      "bayId": "bay-1",
+      "date": "2026-05-04",
+      "startTime": "09:00:00",
+      "durationMinutes": 90,
+      "bufferMinutes": 15
+    }
+  ],
+  "newTasks": [
+    {
+      "taskId": "task-001",
+      "title": "Brake inspection",
+      "durationMinutes": 60,
+      "requiresLift": true,
+      "priority": 10,
+      "preferredDate": "2026-05-04",
+      "earliestDate": "2026-05-04",
+      "latestDate": "2026-05-05",
+      "earliestStartTime": "10:00:00",
+      "latestEndTime": "16:00:00",
+      "requiredCapabilities": [
+        "BRAKES"
+      ]
+    },
+    {
+      "taskId": "task-002",
+      "title": "Diagnostics",
+      "durationMinutes": 30,
+      "requiresLift": false,
+      "priority": 6,
+      "preferredDate": "2026-05-05",
+      "requiredCapabilities": [
+        "DIAGNOSTICS"
+      ]
+    }
+  ],
+  "searchNodeLimit": 10000
+}
