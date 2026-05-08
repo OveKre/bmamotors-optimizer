@@ -3,445 +3,195 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BMA Motors Optimizer</title>
-    <style>
-      :root {
-        --bg: #f4f1ea;
-        --panel: #fffdf8;
-        --panel-strong: #f0e6d8;
-        --text: #1f1c17;
-        --muted: #6a6258;
-        --accent: #8f3b16;
-        --accent-strong: #6f2f12;
-        --border: #d8cbb8;
-        --success: #1e6b3a;
-        --danger: #922b21;
-        --shadow: 0 18px 45px rgba(61, 45, 25, 0.12);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        color: var(--text);
-        background:
-          radial-gradient(circle at top left, rgba(143, 59, 22, 0.1), transparent 32%),
-          linear-gradient(180deg, #f8f4ee 0%, var(--bg) 100%);
-      }
-
-      .shell {
-        width: min(1180px, calc(100% - 32px));
-        margin: 32px auto 48px;
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 24px;
-        align-items: stretch;
-      }
-
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        box-shadow: var(--shadow);
-      }
-
-      .hero-copy {
-        padding: 32px;
-      }
-
-      .eyebrow {
-        display: inline-block;
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: var(--panel-strong);
-        color: var(--accent-strong);
-        font-size: 12px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 18px 0 14px;
-        font-size: clamp(2.4rem, 5vw, 4.4rem);
-        line-height: 0.94;
-      }
-
-      .lead {
-        margin: 0;
-        max-width: 60ch;
-        color: var(--muted);
-        font-size: 1.05rem;
-        line-height: 1.65;
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-        margin-top: 28px;
-      }
-
-      .stat {
-        padding: 16px;
-        border-radius: 18px;
-        background: #fbf7f1;
-        border: 1px solid var(--border);
-      }
-
-      .stat strong {
-        display: block;
-        font-size: 1.4rem;
-        margin-bottom: 6px;
-      }
-
-      .stat span {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .hero-side {
-        padding: 24px;
-        background:
-          linear-gradient(145deg, rgba(143, 59, 22, 0.06), rgba(255, 255, 255, 0.94)),
-          var(--panel);
-      }
-
-      .hero-side h2 {
-        margin: 0 0 12px;
-        font-size: 1.25rem;
-      }
-
-      .hero-side ul {
-        margin: 0;
-        padding-left: 18px;
-        color: var(--muted);
-        line-height: 1.75;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: 24px;
-        margin-top: 24px;
-      }
-
-      .panel {
-        padding: 24px;
-      }
-
-      .panel h2 {
-        margin: 0 0 8px;
-        font-size: 1.4rem;
-      }
-
-      .panel p {
-        margin: 0 0 16px;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      textarea {
-        width: 100%;
-        min-height: 520px;
-        resize: vertical;
-        padding: 18px;
-        border-radius: 18px;
-        border: 1px solid var(--border);
-        background: #fcfaf6;
-        color: var(--text);
-        font: 14px/1.6 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      }
-
-      .actions {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 16px;
-      }
-
-      button {
-        border: 0;
-        border-radius: 14px;
-        padding: 14px 18px;
-        font: inherit;
-        cursor: pointer;
-        transition: transform 0.16s ease, background 0.16s ease;
-      }
-
-      button:hover {
-        transform: translateY(-1px);
-      }
-
-      .primary {
-        background: var(--accent);
-        color: white;
-      }
-
-      .primary:hover {
-        background: var(--accent-strong);
-      }
-
-      .secondary {
-        background: var(--panel-strong);
-        color: var(--text);
-      }
-
-      .meta {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-top: 16px;
-      }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border-radius: 999px;
-        padding: 8px 12px;
-        background: #fbf7f1;
-        border: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .status-ok {
-        color: var(--success);
-      }
-
-      .status-error {
-        color: var(--danger);
-      }
-
-      pre {
-        margin: 0;
-        min-height: 520px;
-        padding: 18px;
-        border-radius: 18px;
-        border: 1px solid var(--border);
-        background: #181511;
-        color: #f6eee2;
-        overflow: auto;
-        font: 14px/1.6 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      }
-
-      .hint {
-        margin-top: 12px;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      @media (max-width: 980px) {
-        .hero,
-        .grid {
-          grid-template-columns: 1fr;
-        }
-
-        textarea,
-        pre {
-          min-height: 420px;
-        }
-      }
-    </style>
+    <title>BMA Motors Booking Assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="shell">
       <section class="hero">
         <article class="card hero-copy">
           <span class="eyebrow">BMA Motors Scheduler</span>
-          <h1>Workshop Optimizer UI</h1>
+          <h1>Booking Assistant</h1>
           <p class="lead">
-            See on Spring Boot rakenduse brauseri avaleht. Projekt ei olnud vigane, vaid lihtsalt API-keskne, seega
-            `http://localhost:8080/` andis varem 404. Nüüd saad siit otse sisestada või muuta JSON päringut ja käivitada
-            optimeerija endpointi vastu.
+            Admini tööriist uue töösoovi sisestamiseks. Vali teenus, määra soovitud ajavahemik ja lase
+            optimizeril pakkuda üks parim töökoha ning ajaslotiga soovitus olemasoleva töökoja koormuse põhjal.
           </p>
           <div class="stats">
             <div class="stat">
-              <strong>REST API</strong>
-              <span>`POST /api/v1/schedule/optimize`</span>
+              <strong>1 booking flow</strong>
+              <span>Üks vorm, üks päring, üks parim soovitus</span>
             </div>
             <div class="stat">
-              <strong>CSP + heuristikad</strong>
-              <span>Backtracking, forward checking, prioriteedid</span>
+              <strong>Read-only workshop</strong>
+              <span>Bay-d ja olemasolevad broneeringud tulevad demo-konfigist</span>
             </div>
             <div class="stat">
-              <strong>Java 21</strong>
-              <span>Spring Boot 3 + Maven + JaCoCo</span>
+              <strong>CSP backend</strong>
+              <span>Spring Boot optimizer teeb tegeliku planeerimisotsuse</span>
             </div>
           </div>
         </article>
+
         <aside class="card hero-side">
-          <h2>Mida see UI teeb</h2>
+          <h2>Booking workflow</h2>
           <ul>
-            <li>lubab muuta näidispäringut ilma Postmanita</li>
-            <li>kutsub olemasolevat Spring endpointi otse brauserist</li>
-            <li>näitab vastuses määratud töid, tagasilükatud töid ja mõõdikuid</li>
-            <li>sobib demo jaoks, kui pead projektist kiiresti toimiva ekraani näitama</li>
+            <li>vali teenuse mall või määra käsitsi kestus</li>
+            <li>määra eelistatud kuupäev ja lubatud ajaaken</li>
+            <li>vaata töökoja hetke seisu enne päringu saatmist</li>
+            <li>saa üks parim bay + ajasoovitus koos mõõdikutega</li>
           </ul>
           <div class="meta">
-            <div class="badge">Avaleht: <strong>/</strong></div>
-            <div class="badge">Health: <strong>/actuator/health</strong></div>
+            <div class="badge">UI: <strong>/</strong></div>
+            <div class="badge">Config: <strong>/api/v1/demo/config</strong></div>
+            <div class="badge">Optimize: <strong>/api/v1/schedule/optimize</strong></div>
           </div>
         </aside>
       </section>
 
-      <section class="grid">
+      <section class="workspace">
+        <article class="card panel booking-panel">
+          <div class="panel-head">
+            <div>
+              <h2>New Booking Request</h2>
+              <p>
+                Sisesta üks uus töösoov. Süsteem koostab sellest optimizeri päringu ja tagastab ühe parima
+                soovituse.
+              </p>
+            </div>
+            <div class="status-stack">
+              <div class="badge" id="configStatus">Config: laadimata</div>
+              <div class="badge" id="requestStatus">Staatus: valmis</div>
+            </div>
+          </div>
+
+          <form id="bookingForm" class="booking-form">
+            <div class="form-grid">
+              <label class="field">
+                <span>Teenuse mall</span>
+                <select id="serviceTemplate" name="serviceTemplate" required></select>
+              </label>
+
+              <label class="field">
+                <span>Töö nimetus</span>
+                <input id="taskTitle" name="taskTitle" type="text" required maxlength="120" />
+              </label>
+
+              <label class="field">
+                <span>Eelistatud kuupäev</span>
+                <input id="preferredDate" name="preferredDate" type="date" required />
+              </label>
+
+              <label class="field">
+                <span>Varaseim kuupäev</span>
+                <input id="earliestDate" name="earliestDate" type="date" />
+              </label>
+
+              <label class="field">
+                <span>Hiliseim kuupäev</span>
+                <input id="latestDate" name="latestDate" type="date" />
+              </label>
+
+              <label class="field">
+                <span>Prioriteet</span>
+                <input id="priority" name="priority" type="number" min="1" max="10" required />
+              </label>
+
+              <label class="field">
+                <span>Varaseim algus</span>
+                <input id="earliestStartTime" name="earliestStartTime" type="time" />
+              </label>
+
+              <label class="field">
+                <span>Hiliseim lõpp</span>
+                <input id="latestEndTime" name="latestEndTime" type="time" />
+              </label>
+            </div>
+
+            <details class="advanced-box">
+              <summary>Advanced overrides</summary>
+              <div class="form-grid advanced-grid">
+                <label class="field">
+                  <span>Kestus minutites</span>
+                  <input
+                    id="durationMinutes"
+                    name="durationMinutes"
+                    type="number"
+                    min="15"
+                    max="480"
+                    step="15"
+                    required />
+                </label>
+
+                <label class="field">
+                  <span>Nõuab tõstukit</span>
+                  <select id="requiresLift" name="requiresLift">
+                    <option value="false">Ei</option>
+                    <option value="true">Jah</option>
+                  </select>
+                </label>
+
+                <label class="field field-wide">
+                  <span>Võimekused</span>
+                  <input
+                    id="requiredCapabilities"
+                    name="requiredCapabilities"
+                    type="text"
+                    placeholder="Näiteks BRAKES,DIAGNOSTICS" />
+                </label>
+              </div>
+            </details>
+
+            <div class="actions">
+              <button class="primary" type="submit">Leia parim broneering</button>
+              <button class="secondary" id="resetButton" type="button">Taasta vaikeväärtused</button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="context-column">
+          <article class="card panel compact-panel">
+            <h2>Workshop Context</h2>
+            <p id="workshopSummary">Laen töökoja demo-konfiguratsiooni...</p>
+            <div class="info-pills" id="workshopMeta"></div>
+          </article>
+
+          <article class="card panel compact-panel">
+            <h2>Active Bays</h2>
+            <div id="bayList" class="stack-list"></div>
+          </article>
+
+          <article class="card panel compact-panel">
+            <h2>Existing Bookings</h2>
+            <div id="bookingList" class="stack-list"></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="results-grid">
         <article class="card panel">
-          <h2>Optimization Request</h2>
-          <p>Muuda JSON-i ja vajuta “Run Optimizer”.</p>
-          <textarea id="requestEditor" spellcheck="false"></textarea>
-          <div class="actions">
-            <button class="primary" id="runButton" type="button">Run Optimizer</button>
-            <button class="secondary" id="resetButton" type="button">Reset Example</button>
+          <h2>Best Recommendation</h2>
+          <div id="recommendationState" class="empty-state">
+            Saada booking request, et näha ühte parimat bay ja ajasoovitust.
           </div>
-          <div class="meta">
-            <div class="badge" id="requestStatus">Staatus: valmis</div>
-          </div>
+          <div id="recommendationCard" class="recommendation-card hidden"></div>
         </article>
 
         <article class="card panel">
-          <h2>Optimization Result</h2>
-          <p>API vastus kuvatakse siin. Kui sisend on vale, näed sama koha peal valideerimisvigu.</p>
-          <pre id="responseOutput">Käivita optimeerija, et näha tulemust.</pre>
-          <div class="hint">
-            Soovi korral saad seda vaadet kasutada demo-ekraanina, selle asemel et teha käsitsi curl või Postman päring.
+          <h2>Optimizer Metrics</h2>
+          <div id="metricsState" class="empty-state">
+            Mõõdikud kuvatakse pärast edukat optimizeri päringut.
           </div>
+          <div id="metricsGrid" class="metrics-grid hidden"></div>
         </article>
+      </section>
+
+      <section class="card panel debug-panel">
+        <h2>API Response</h2>
+        <p>Toores JSON vastus jääb alles demo ja debugimise jaoks.</p>
+        <pre id="responseOutput">Ootan optimizeri vastust.</pre>
       </section>
     </main>
 
-    <script>
-      const examplePayload = {
-        startDate: "2026-05-04",
-        endDate: "2026-05-05",
-        slotMinutes: 30,
-        bufferMinutes: 15,
-        workingDayStart: "09:00:00",
-        workingDayEnd: "18:00:00",
-        blockedDates: ["2026-05-10"],
-        bays: [
-          {
-            bayId: "bay-1",
-            name: "Lift Bay 1",
-            hasLift: true,
-            capabilities: ["DIAGNOSTICS", "BRAKES"],
-            active: true
-          },
-          {
-            bayId: "bay-2",
-            name: "General Bay 2",
-            hasLift: false,
-            capabilities: ["DIAGNOSTICS"],
-            active: true
-          }
-        ],
-        existingBookings: [
-          {
-            bookingId: "booking-001",
-            bayId: "bay-1",
-            date: "2026-05-04",
-            startTime: "09:00:00",
-            durationMinutes: 90,
-            bufferMinutes: 15
-          }
-        ],
-        newTasks: [
-          {
-            taskId: "task-001",
-            title: "Brake inspection",
-            durationMinutes: 60,
-            requiresLift: true,
-            priority: 10,
-            preferredDate: "2026-05-04",
-            earliestDate: "2026-05-04",
-            latestDate: "2026-05-05",
-            earliestStartTime: "10:00:00",
-            latestEndTime: "16:00:00",
-            requiredCapabilities: ["BRAKES"]
-          },
-          {
-            taskId: "task-002",
-            title: "Diagnostics",
-            durationMinutes: 30,
-            requiresLift: false,
-            priority: 6,
-            preferredDate: "2026-05-05",
-            requiredCapabilities: ["DIAGNOSTICS"]
-          }
-        ],
-        searchNodeLimit: 10000
-      };
-
-      const editor = document.getElementById("requestEditor");
-      const output = document.getElementById("responseOutput");
-      const status = document.getElementById("requestStatus");
-      const runButton = document.getElementById("runButton");
-      const resetButton = document.getElementById("resetButton");
-
-      function setStatus(text, className = "") {
-        status.textContent = text;
-        status.className = `badge ${className}`.trim();
-      }
-
-      function loadExample() {
-        editor.value = JSON.stringify(examplePayload, null, 2);
-        output.textContent = "Käivita optimeerija, et näha tulemust.";
-        setStatus("Staatus: valmis");
-      }
-
-      async function runOptimizer() {
-        let payload;
-        try {
-          payload = JSON.parse(editor.value);
-        } catch (error) {
-          output.textContent = `Vigane JSON:\n${error.message}`;
-          setStatus("Staatus: vigane JSON", "status-error");
-          return;
-        }
-
-        setStatus("Staatus: päring käib...");
-        output.textContent = "Laen...";
-
-        try {
-          const response = await fetch("/api/v1/schedule/optimize", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload)
-          });
-
-          const text = await response.text();
-          let parsed;
-          try {
-            parsed = JSON.parse(text);
-          } catch {
-            parsed = text;
-          }
-
-          output.textContent =
-            typeof parsed === "string" ? parsed : JSON.stringify(parsed, null, 2);
-
-          if (response.ok) {
-            setStatus("Staatus: õnnestus", "status-ok");
-          } else {
-            setStatus(`Staatus: viga ${response.status}`, "status-error");
-          }
-        } catch (error) {
-          output.textContent = `Võrgu- või serveriviga:\n${error.message}`;
-          setStatus("Staatus: ühendusviga", "status-error");
-        }
-      }
-
-      runButton.addEventListener("click", runOptimizer);
-      resetButton.addEventListener("click", loadExample);
-      loadExample();
-    </script>
+    <script src="/app.js" defer></script>
   </body>
 </html>
